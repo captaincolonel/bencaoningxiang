@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杏林轻养 </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #F8F5F2;
+            color: #2D3233;
+            background-image: radial-gradient(#94B49F22 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: #94B49F;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn:hover {
+            background-color: #7a9a82;
+            transform: translateY(-2px);
+        }
+        .btn-gray {
+            background-color: #e9e4df;
+            color: #555;
+        }
+        .btn-gray:hover {
+            background-color: #d9d2cb;
+        }
+        .btn-sm {
+            padding: 8px 18px;
+            font-size: 14px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+            margin: 20px 0;
+            border: 1px solid #eee;
+        }
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .page.active {
+            display: block;
+        }
+
+        .home-page {
+            text-align: center;
+            padding-top: 70px;
+        }
+        .home-page .logo {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+        .home-page .slogan {
+            font-size: 20px;
+            color: #94B49F;
+            margin-bottom: 8px;
+        }
+        .home-page .sub-slogan {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .home-page .tips {
+            font-size: 13px;
+            color: #999;
+            margin: 30px 0 50px;
+        }
+        .home-illustration {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 40px;
+            background: linear-gradient(135deg, #94B49F, #b6c9be);
+            border-radius: 50% 20% 50% 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .test-page .progress {
+            font-size: 17px;
+            font-weight: bold;
+            color: #94B49F;
+        }
+        .test-page .question {
+            font-size: 19px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border: 1px solid #e0d8d0;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: #f6f3f0;
+            border-color: #94B49F66;
+        }
+        .option input {
+            margin-right: 14px;
+            width: 20px;
+            height: 20px;
+            accent-color: #94B49F;
+            flex-shrink: 0;
+        }
+        .option label {
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 32px;
+        }
+
+        .result-page {
+            text-align: center;
+        }
+        .constitution-tag {
+            display: inline-block;
+            padding: 12px 36px;
+            background-color: #94B49F;
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 50px;
+            margin: 0 0 26px;
+        }
+        .constitution-desc {
+            text-align: left;
+            line-height: 1.7;
+        }
+        .desc-title {
+            font-weight: bold;
+            color: #94B49F;
+        }
+        .formula-box {
+            background-color: #f6f3f0;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .season-box {
+            background: #f0f7f3;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-size: 15px;
+        }
+        .forbid-box {
+            background: #fff5f5;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-size: 15px;
+            color: #c44343;
+        }
+        .history-box {
+            max-height: 260px;
+            overflow-y: auto;
+            margin: 12px 0;
+            font-size: 14px;
+            text-align: left;
+        }
+        .history-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .trend-box {
+            background: #f9f9f9;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-top: 12px;
+        }
+
+        .recommend-header {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sachet-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .sachet-card:hover {
+            transform: translateY(-3px);
+        }
+        .sachet-img {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #94B49F, #c8d8d0);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .sachet-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .sachet-formula, .sachet-effect, .sachet-scene {
+            font-size: 14px;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+        .sachet-formula {
+            color: #94B49F;
+        }
+        .card-btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        .modal-close:hover { color: #333; }
+        .herb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .herb-table th {
+            text-align: left;
+            background: #94B49F22;
+            padding: 12px 8px;
+        }
+        .herb-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #888;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .nav-link {
+            color: #94B49F;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .nav-link:hover { color: #7a9a82; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="page home-page active" id="homePage">
+        <h1 class="logo">杏林轻养</h1>
+        <p class="slogan">国标中医体质辨识 · 定制专属香囊</p>
+        <p class="sub-slogan">依据 GB/T 46939-2025 · 非遗本草香方</p>
+        <div class="home-illustration">杏林</div>
+        <p class="tips">本测试仅作养生参考，不替代医疗诊断</p>
+        <button class="btn" onclick="goToTest()">开始体质测试</button>
+    </div>
+
+    <div class="page test-page" id="testPage">
+        <div class="test-header">
+            <button class="btn btn-sm btn-gray" onclick="goToHome()">返回首页</button>
+            <div class="progress" id="progress">1/21</div>
+        </div>
+        <div class="card">
+            <div class="question" id="question">您容易疲劳乏力、精神不振吗？</div>
+            <div class="options" id="options">
+                <div class="option" onclick="select(3)">
+                    <input type="radio" name="answer" id="a" value="3">
+                    <label for="a">A 经常</label>
+                </div>
+                <div class="option" onclick="select(2)">
+                    <input type="radio" name="answer" id="b" value="2">
+                    <label for="b">B 比较容易</label>
+                </div>
+                <div class="option" onclick="select(1)">
+                    <input type="radio" name="answer" id="c" value="1">
+                    <label for="c">C 偶尔</label>
+                </div>
+                <div class="option" onclick="select(0)">
+                    <input type="radio" name="answer" id="d" value="0">
+                    <label for="d">D 很少/没有</label>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-gray" id="prevBtn" onclick="prevQuestion()" disabled>上一题</button>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()">下一题</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page result-page" id="resultPage">
+        <button class="btn btn-sm btn-gray" onclick="goToTest()">重新测试</button>
+        <h2>你的体质判定</h2>
+        <div class="constitution-tag" id="constitutionTag">平和质</div>
+
+        <div class="card constitution-desc">
+            <p><span class="desc-title">体质状态：</span><span id="traitDesc">阴阳平衡、气血调和，体质良好。</span></p>
+
+            <div class="season-box" id="seasonTip" style="display:none;">
+                📅 当前季节：<span id="seasonName"></span><br>
+                🌿 季节加味中药：<span id="seasonHerb"></span>
+            </div>
+
+            <div class="formula-box">
+                <p><span class="desc-title">推荐香方：</span><span id="sachetName">平衡调和香</span></p>
+                <p><span class="desc-title">核心香药：</span><span id="sachetHerb">檀香、陈皮、玫瑰、沉香</span></p>
+                <p><span class="desc-title">香方功效：</span><span id="sachetEffect">安神和中、理气健脾，维持稳态。</span></p>
+            </div>
+
+            <div class="forbid-box" id="forbidTip" style="display:none;">
+                ⚠️ 禁忌提示<br>
+                <span id="forbidContent"></span>
+            </div>
+
+            <div class="trend-box" id="trendBox" style="display:none;">
+                📈 体质改善趋势<br>
+                <span id="trendText"></span>
+            </div>
+
+            <div class="history-box" id="historyBox" style="display:none;"></div>
+        </div>
+
+        <button class="btn" onclick="goToRecommend()">查看专属香囊</button>
+    </div>
+
+    <div class="page recommend-page" id="recommendPage">
+        <div class="recommend-header">
+            <button class="btn btn-sm btn-gray" onclick="goToResult()">返回结果</button>
+            <h2>你的专属本草香囊</h2>
+            <span class="nav-link" onclick="goToFavorites()">我的收藏❤️</span>
+        </div>
+        <div class="sachet-list" id="sachetList"></div>
+    </div>
+
+    <div class="page favorites-page" id="favoritesPage">
+        <div class="recommend-header">
+            <button class="btn btn-sm btn-gray" onclick="goToRecommend()">返回推荐</button>
+            <h2>我的收藏</h2>
+        </div>
+        <div id="favoritesList" class="sachet-list"></div>
+    </div>
+
+    <!-- 模态框：中药详情 -->
+    <div class="modal" id="herbModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h3 id="modalSachetName">香囊详情</h3>
+            <table class="herb-table" id="herbTable">
+                <thead><tr><th>中药</th><th>药效</th><th>配方原因</th></tr></thead>
+                <tbody id="herbTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>杏林轻养 · 非遗本草香方</p>
+        <p>GB/T 46939-2025 中医体质辨识 | 仅供养生参考</p>
+    </div>
+</div>
+
+<script>
+    // 页面切换
+    function switchPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+    function goToHome() { switchPage('homePage'); }
+    function goToTest() { switchPage('testPage'); resetTest(); }
+    function goToResult() { switchPage('resultPage'); }
+    function goToRecommend() { switchPage('recommendPage'); }
+    function goToFavorites() { switchPage('favoritesPage'); renderFavorites(); }
+
+    // 21题：18题体质 + 3题禁忌
+    const questions = [
+        { q: "您容易疲劳乏力、精神不振吗？", type: ["气虚"] },
+        { q: "您比别人更容易怕冷、手脚冰凉吗？", type: ["阳虚"] },
+        { q: "您经常口干咽燥、手心脚心发热吗？", type: ["阴虚"] },
+        { q: "您感觉身体沉重、懒得动、容易浮肿吗？", type: ["痰湿"] },
+        { q: "您容易口苦、口臭、脸上出油、长痘吗？", type: ["湿热"] },
+        { q: "您身体易出现瘀斑、面色暗沉、皮肤粗糙吗？", type: ["血瘀"] },
+        { q: "您容易情绪低落、胸闷叹气、心里压抑吗？", type: ["气郁"] },
+        { q: "您容易过敏（鼻炎、皮疹、哮喘等）吗？", type: ["特禀"] },
+        { q: "您容易出虚汗，稍微一动就大汗吗？", type: ["气虚"] },
+        { q: "您喜欢温热饮食，害怕吃凉东西吗？", type: ["阳虚"] },
+        { q: "您睡眠差、多梦、易醒、心烦吗？", type: ["阴虚"] },
+        { q: "您腹部偏胖、肚子松软、痰多胸闷吗？", type: ["痰湿"] },
+        { q: "您大便黏滞、粘马桶、排便不畅吗？", type: ["湿热"] },
+        { q: "您身体固定部位容易刺痛、胀痛吗？", type: ["血瘀"] },
+        { q: "您容易紧张焦虑、压力大、睡不好吗？", type: ["气郁"] },
+        { q: "季节交替、遇花粉粉尘就打喷嚏、鼻塞吗？", type: ["特禀"] },
+        { q: "您舌苔厚腻、口中黏腻、没胃口吗？", type: ["痰湿","湿热"] },
+        { q: "您整体精力充沛、面色红润、睡眠食欲都好吗？", type: ["平和"] },
+        { q: "您目前是否怀孕/备孕？", type: ["pregnant"], isForbid: true },
+        { q: "您是否有哮喘病史？", type: ["asthma"], isForbid: true },
+        { q: "您是否对香料/草药严重过敏？", type: ["allergy"], isForbid: true }
+    ];
+
+    const constitutionConfig = {
+        平和质: { trait: "阴阳平衡、气血调和，体质良好。", sachetName: "平衡调和香", herb: "檀香、陈皮、玫瑰、沉香", effect: "安神和中、理气健脾，维持身体稳态。", scene: "全场景" },
+        气虚质: { trait: "易疲劳、气短、自汗、抵抗力偏弱。", sachetName: "补气固表香", herb: "黄芪、白术、陈皮、艾叶、檀香", effect: "益气扶正，缓解疲劳、提升抵抗力。", scene: "办公、卧室" },
+        阳虚质: { trait: "怕冷、手脚凉、喜温饮、不耐寒凉。", sachetName: "温阳散寒香", herb: "肉桂、艾叶、丁香、檀香、高良姜", effect: "温通阳气，驱散寒邪。", scene: "卧室、车载" },
+        阴虚质: { trait: "口干、烦热、失眠、易上火、手足心热。", sachetName: "滋阴安神香", herb: "百合、柏子仁、沉香、薄荷、菊花", effect: "清润养阴，安神助眠。", scene: "书房、卧室" },
+        痰湿质: { trait: "身体沉重、腹胖、痰多、舌苔厚腻。", sachetName: "化湿醒脾香", herb: "藿香、佩兰、苍术、陈皮、砂仁", effect: "醒脾化湿，消痰浊。", scene: "潮湿地区、居家" },
+        湿热质: { trait: "口苦、出油长痘、大便黏滞、易生痤疮。", sachetName: "清热利湿香", herb: "薄荷、佩兰、茵陈、藿香、金银花", effect: "清利湿热，除秽浊。", scene: "夏季、湿热环境" },
+        血瘀质: { trait: "面色暗沉、易瘀斑、身体刺痛、皮肤粗糙。", sachetName: "活血通络香", herb: "玫瑰、川芎、乳香、没药、降真香", effect: "通经活络，散瘀止痛。", scene: "随身、办公" },
+        气郁质: { trait: "胸闷、叹气、情绪低落、焦虑、压力大。", sachetName: "疏肝理气香", herb: "玫瑰、檀香、沉香、木香、合欢皮", effect: "疏肝解郁，理气畅中。", scene: "书房、办公" },
+        特禀质: { trait: "易过敏、鼻炎、皮疹、体质敏感。", sachetName: "益气固表香", herb: "艾叶、黄芪、苍术、沉香、灵芝", effect: "扶正御邪，减少过敏不适。", scene: "花粉季、随身" }
+    };
+
+    // 中药数据库
+    const herbDB = {
+        "檀香": { effect: "行气温中，开胃止痛", reason: "为方中君药，理气和中，调和诸药" },
+        "陈皮": { effect: "理气健脾，燥湿化痰", reason: "助檀香理气，兼化痰湿" },
+        "玫瑰": { effect: "行气解郁，活血止痛", reason: "疏肝解郁，调和气血" },
+        "沉香": { effect: "行气止痛，温中止呕，纳气平喘", reason: "加强降气纳气之效" },
+        "黄芪": { effect: "补气固表，利尿托毒", reason: "益气扶正，增强免疫力" },
+        "白术": { effect: "健脾益气，燥湿利水", reason: "为补气健脾要药" },
+        "艾叶": { effect: "温经止血，散寒调经", reason: "温通经络，散寒止痛" },
+        "肉桂": { effect: "补火助阳，引火归源", reason: "温补肾阳，散寒止痛" },
+        "丁香": { effect: "温中降逆，补肾助阳", reason: "增强温阳散寒之力" },
+        "高良姜": { effect: "温胃散寒，消食止痛", reason: "专入胃经，散胃寒" },
+        "百合": { effect: "养阴润肺，清心安神", reason: "滋阴润燥，安神" },
+        "柏子仁": { effect: "养心安神，润肠通便", reason: "安神助眠" },
+        "薄荷": { effect: "疏散风热，清利头目", reason: "清利头目，透散郁热" },
+        "菊花": { effect: "散风清热，平肝明目", reason: "清肝明目，平降肝火" },
+        "藿香": { effect: "化湿醒脾，解暑发表", reason: "芳香化湿，醒脾开胃" },
+        "佩兰": { effect: "芳香化湿，醒脾开胃", reason: "化湿和中，除陈气" },
+        "苍术": { effect: "燥湿健脾，祛风散寒", reason: "健脾燥湿，治生湿之源" },
+        "砂仁": { effect: "化湿开胃，温脾止泻", reason: "行气化湿，温中止泻" },
+        "茵陈": { effect: "清利湿热，利胆退黄", reason: "清热利湿，为治黄疸要药" },
+        "金银花": { effect: "清热解毒，疏散风热", reason: "清热解毒，兼透散" },
+        "川芎": { effect: "活血行气，祛风止痛", reason: "活血行气，为血中气药" },
+        "乳香": { effect: "活血行气止痛，消肿生肌", reason: "活血止痛，兼消肿" },
+        "没药": { effect: "活血止痛，消肿生肌", reason: "与乳香相须为用" },
+        "降真香": { effect: "活血止痛，止血", reason: "活血化瘀，止血定痛" },
+        "木香": { effect: "行气止痛，健脾消食", reason: "行肠胃气滞" },
+        "合欢皮": { effect: "解郁安神，活血消肿", reason: "安神解郁，悦心志" },
+        "灵芝": { effect: "补气安神，止咳平喘", reason: "扶正固本，安神" },
+        "党参": { effect: "补中益气，健脾益肺", reason: "补中气，益肺气" },
+        "太子参": { effect: "益气健脾，生津润肺", reason: "益气而不燥，养阴而不腻" },
+        "西洋参": { effect: "补气养阴，清热生津", reason: "补气养阴，清虚火" },
+        "玉竹": { effect: "养阴润燥，生津止渴", reason: "滋阴润燥，兼除烦" },
+        "沙参": { effect: "养阴清肺，益胃生津", reason: "养肺胃之阴" },
+        "麦冬": { effect: "养阴生津，润肺清心", reason: "润肺养胃，清心除烦" },
+        "茯苓": { effect: "利水渗湿，健脾宁心", reason: "健脾渗湿，宁心安神" },
+        "荷叶": { effect: "清暑化湿，升发清阳", reason: "升清降浊，消暑化湿" },
+        "蒲公英": { effect: "清热解毒，消肿散结", reason: "清热利湿，兼解毒" },
+        "丹参": { effect: "活血祛瘀，通经止痛", reason: "活血化瘀，凉血安神" },
+        "桃仁": { effect: "活血祛瘀，润肠通便", reason: "破血化瘀，兼润肠" },
+        "红花": { effect: "活血通经，散瘀止痛", reason: "活血通经，祛瘀止痛" },
+        "柴胡": { effect: "和解表里，疏肝升阳", reason: "疏肝解郁，升举阳气" },
+        "香附": { effect: "疏肝解郁，理气调中", reason: "疏肝理气，调经止痛" },
+        "佛手": { effect: "疏肝理气，和胃止痛", reason: "疏肝解郁，理气和中" },
+        "防风": { effect: "祛风解表，胜湿止痛", reason: "祛风散邪，固表" },
+        "桔梗": { effect: "宣肺祛痰，利咽排脓", reason: "开宣肺气，载药上行" },
+        "茉莉": { effect: "理气止痛，辟秽开郁", reason: "芳香辟秽，解郁" },
+        "桂花": { effect: "散寒破结，化痰止咳", reason: "温中散寒，暖胃止痛" },
+        "附子(少量)": { effect: "回阳救逆，补火助阳", reason: "大热纯阳，温补命门" },
+        "枸杞": { effect: "滋补肝肾，益精明目", reason: "平补肝肾，益精血" },
+        "芦根": { effect: "清热生津，除烦止呕", reason: "清肺胃热，生津止渴" },
+        "干姜": { effect: "温中散寒，回阳通脉", reason: "温脾胃之阳，守而不走" },
+        "人参须": { effect: "益气生津", reason: "补气之力较缓，兼养阴" }
+    };
+
+    // 季节加味
+    const seasonAddHerb = {
+        春: { 气虚质:"太子参", 阳虚质:"桂枝", 阴虚质:"麦冬", 痰湿质:"紫苏", 湿热质:"金银花", 血瘀质:"玫瑰花", 气郁质:"柴胡", 特禀质:"防风", 平和质:"菊花" },
+        夏: { 气虚质:"西洋参", 阳虚质:"黄芪", 阴虚质:"玉竹", 痰湿质:"荷叶", 湿热质:"蒲公英", 血瘀质:"丹参", 气郁质:"薄荷", 特禀质:"桔梗", 平和质:"茉莉" },
+        秋: { 气虚质:"党参", 阳虚质:"干姜", 阴虚质:"沙参", 痰湿质:"茯苓", 湿热质:"芦根", 血瘀质:"桃仁", 气郁质:"佛手", 特禀质:"黄芪", 平和质:"桂花" },
+        冬: { 气虚质:"人参须", 阳虚质:"附子(少量)", 阴虚质:"枸杞", 痰湿质:"白术", 湿热质:"茵陈", 血瘀质:"红花", 气郁质:"香附", 特禀质:"灵芝", 平和质:"丁香" }
+    };
+
+    let currentQ = 0;
+    let answers = [];
+    let forbidAnswers = {};
+
+    const questionEl = document.getElementById('question');
+    const progressEl = document.getElementById('progress');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function resetTest() {
+        currentQ = 0;
+        answers = [];
+        forbidAnswers = {};
+        renderQuestion();
+        prevBtn.disabled = true;
+        nextBtn.innerHTML = "下一题";
+    }
+
+    function renderQuestion() {
+        questionEl.innerHTML = questions[currentQ].q;
+        progressEl.innerHTML = `${currentQ+1}/${questions.length}`;
+        document.querySelector('input[name="answer"][value="3"]').checked = true;
+    }
+
+    function select(val) {
+        document.querySelector(`input[name="answer"][value="${val}"]`).checked = true;
+    }
+
+    function prevQuestion() {
+        if (currentQ > 0) {
+            currentQ--;
+            renderQuestion();
+            nextBtn.innerHTML = "下一题";
+            prevBtn.disabled = currentQ === 0;
+        }
+    }
+
+    function nextQuestion() {
+        const v = parseInt(document.querySelector('input[name="answer"]:checked').value);
+        if (questions[currentQ].isForbid) {
+            const key = questions[currentQ].type[0];
+            forbidAnswers[key] = v >= 2;
+        } else {
+            answers.push({ qid: currentQ, score: v, type: questions[currentQ].type });
+        }
+
+        if (currentQ < questions.length - 1) {
+            currentQ++;
+            renderQuestion();
+            prevBtn.disabled = false;
+            if (currentQ === questions.length - 1) nextBtn.innerHTML = "提交测试";
+        } else {
+            const score = calculateConstitutionScore();
+            const mainCon = judgeConstitution(score);
+            saveHistory(score);
+            renderResult(mainCon, score);
+            renderSachet(mainCon);
+            goToResult();
+        }
+    }
+
+    function calculateConstitutionScore() {
+        const s = {气虚:0,阳虚:0,阴虚:0,痰湿:0,湿热:0,血瘀:0,气郁:0,特禀:0,平和:0};
+        answers.forEach(a => a.type.forEach(t => s[t] += a.score));
+        return s;
+    }
+
+    function judgeConstitution(score) {
+        const list = Object.entries(score).map(([k,v])=>({name:k, score:v})).sort((a,b)=>b.score-a.score);
+        const [first, second] = list;
+        const ping = score.平和;
+        const maxOther = Math.max(...list.filter(i=>i.name!='平和').map(i=>i.score));
+        if (ping >= maxOther + 2) return "平和质";
+        if (first.score - second.score <= 1) return `${first.name}质兼${second.name}质`;
+        return `${first.name}质`;
+    }
+
+    // 季节判断
+    function getSeason() {
+        const m = new Date().getMonth();
+        if (m >= 2 && m <= 4) return {name:"春季", key:"春"};
+        if (m >= 5 && m <= 7) return {name:"夏季", key:"夏"};
+        if (m >= 8 && m <= 10) return {name:"秋季", key:"秋"};
+        return {name:"冬季", key:"冬"};
+    }
+
+    // 禁忌提示
+    function getForbidText() {
+        const lines = [];
+        if (forbidAnswers.pregnant) lines.push("• 孕妇慎用：肉桂、丁香、乳香、没药、川芎等活血芳香类药材");
+        if (forbidAnswers.asthma) lines.push("• 哮喘患者：避免浓烈香气，建议选用淡香：檀香、沉香、百合");
+        if (forbidAnswers.allergy) lines.push("• 严重过敏：建议先小范围闻香，禁用复方香，单味试用");
+        return lines.join("<br>");
+    }
+
+    // 本地历史
+    function saveHistory(score) {
+        const now = new Date().toLocaleString();
+        const item = {time:now, score:score};
+        let hist = JSON.parse(localStorage.getItem('tcmHistory') || '[]');
+        hist.unshift(item);
+        if (hist.length > 10) hist = hist.slice(0,10);
+        localStorage.setItem('tcmHistory', JSON.stringify(hist));
+    }
+
+    function showHistoryAndTrend(current) {
+        const hist = JSON.parse(localStorage.getItem('tcmHistory') || '[]');
+        if (hist.length < 2) return;
+
+        const first = hist[hist.length-1].score;
+        const types = ["气虚","阳虚","阴虚","痰湿","湿热","血瘀","气郁","特禀","平和"];
+        const trend = [];
+        types.forEach(t => {
+            const old = first[t];
+            const now = current[t];
+            if (t === "平和") {
+                if (now > old) trend.push(`平和体质上升 ${now-old} 分`);
+            } else {
+                if (now < old) trend.push(`${t}体质下降 ${old-now} 分`);
+            }
+        });
+
+        document.getElementById('trendText').innerHTML = trend.length ? trend.join("，") : "体质基本稳定";
+        document.getElementById('trendBox').style.display = "block";
+
+        const html = hist.map((h,i) => `<div class="history-item">第${i+1}次 ${h.time}<br>平和:${h.score.平和} 气虚:${h.score.气虚} 阳虚:${h.score.阳虚} 阴虚:${h.score.阴虚}</div>`).join("");
+        document.getElementById('historyBox').innerHTML = html;
+        document.getElementById('historyBox').style.display = "block";
+    }
+
+    function renderResult(constitution, score) {
+        document.getElementById('constitutionTag').innerHTML = constitution;
+        let mainCon = constitution.includes("兼") ? constitution.split("兼")[0] : constitution;
+        mainCon = mainCon.endsWith("质") ? mainCon : `${mainCon}质`;
+        const cfg = constitutionConfig[mainCon] || constitutionConfig.平和质;
+        document.getElementById('traitDesc').innerHTML = constitution.includes("兼") ? `${cfg.trait} 兼夹体质` : cfg.trait;
+        document.getElementById('sachetName').innerHTML = cfg.sachetName;
+        document.getElementById('sachetHerb').innerHTML = cfg.herb;
+        document.getElementById('sachetEffect').innerHTML = cfg.effect;
+
+        // 季节
+        const season = getSeason();
+        const herb = seasonAddHerb[season.key][mainCon] || "无";
+        document.getElementById('seasonName').innerHTML = season.name;
+        document.getElementById('seasonHerb').innerHTML = herb;
+        document.getElementById('seasonTip').style.display = "block";
+
+        // 禁忌
+        const forbid = getForbidText();
+        if (forbid) {
+            document.getElementById('forbidContent').innerHTML = forbid;
+            document.getElementById('forbidTip').style.display = "block";
+        } else {
+            document.getElementById('forbidTip').style.display = "none";
+        }
+
+        // 历史趋势
+        showHistoryAndTrend(score);
+    }
+
+    // 解析香药字符串为数组
+    function parseHerbs(herbStr) {
+        return herbStr.split(/[、，,]/).map(s => s.trim()).filter(s => s);
+    }
+
+    // 显示中药详情模态框
+    function showHerbDetails(sachetName, herbStr) {
+        document.getElementById('modalSachetName').innerText = sachetName + ' 香药详解';
+        const tbody = document.getElementById('herbTableBody');
+        const herbs = parseHerbs(herbStr);
+        let html = '';
+        herbs.forEach(h => {
+            const info = herbDB[h] || { effect: '暂无详细数据', reason: '暂无配方原因' };
+            html += `<tr><td>${h}</td><td>${info.effect}</td><td>${info.reason}</td></tr>`;
+        });
+        tbody.innerHTML = html;
+        document.getElementById('herbModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('herbModal').classList.remove('active');
+    }
+
+    // 收藏功能
+    function addToFavorites(sachet) {
+        let fav = JSON.parse(localStorage.getItem('favorites') || '[]');
+        // 简单去重：同名且配方相同视为同一个
+        const exists = fav.some(f => f.name === sachet.name && f.herb === sachet.herb);
+        if (!exists) {
+            fav.push(sachet);
+            localStorage.setItem('favorites', JSON.stringify(fav));
+            alert('已收藏');
+        } else {
+            alert('该香囊已在收藏中');
+        }
+    }
+
+    function removeFromFavorites(sachetName, herb) {
+        let fav = JSON.parse(localStorage.getItem('favorites') || '[]');
+        fav = fav.filter(f => !(f.name === sachetName && f.herb === herb));
+        localStorage.setItem('favorites', JSON.stringify(fav));
+        renderFavorites(); // 刷新收藏列表
+    }
+
+    function renderFavorites() {
+        const fav = JSON.parse(localStorage.getItem('favorites') || '[]');
+        const container = document.getElementById('favoritesList');
+        if (fav.length === 0) {
+            container.innerHTML = '<p class="card">暂无收藏，快去添加吧～</p>';
+            return;
+        }
+        let html = '';
+        fav.forEach(s => {
+            html += `
+            <div class="card sachet-card">
+                <div class="sachet-img">香囊</div>
+                <h3 class="sachet-name">${s.name}</h3>
+                <p class="sachet-formula">香药：${s.herb}</p>
+                <p class="sachet-effect">功效：${s.effect}</p>
+                <p class="sachet-scene">场景：${s.scene}</p>
+                <div class="card-btn-group">
+                    <button class="btn btn-sm" onclick='showHerbDetails("${s.name}", "${s.herb}")'>查看详情</button>
+                    <button class="btn btn-sm btn-gray" onclick='removeFromFavorites("${s.name}", "${s.herb}")'>取消收藏</button>
+                </div>
+            </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function renderSachet(constitution) {
+        let mainCon = constitution.includes("兼") ? constitution.split("兼")[0] : constitution;
+        mainCon = mainCon.endsWith("质") ? mainCon : `${mainCon}质`;
+        const cfg = constitutionConfig[mainCon];
+        const sachet1 = {
+            name: `${mainCon}专属 · ${cfg.sachetName}`,
+            herb: cfg.herb,
+            effect: cfg.effect,
+            scene: cfg.scene
+        };
+        const sachet2 = {
+            name: `同款草本替换内芯`,
+            herb: cfg.herb, // 与主香囊相同配方
+            effect: cfg.effect + '（可持续挥发约30天）',
+            scene: cfg.scene
+        };
+        document.getElementById('sachetList').innerHTML = `
+        <div class="card sachet-card">
+            <div class="sachet-img">本草香囊</div>
+            <h3 class="sachet-name">${sachet1.name}</h3>
+            <p class="sachet-formula">香药：${sachet1.herb}</p>
+            <p class="sachet-effect">功效：${sachet1.effect}</p>
+            <p class="sachet-scene">场景：${sachet1.scene}</p>
+            <div class="card-btn-group">
+                <button class="btn btn-sm" onclick='showHerbDetails("${sachet1.name}", "${sachet1.herb}")'>查看详情</button>
+                <button class="btn btn-sm btn-gray" onclick='addToFavorites(${JSON.stringify(sachet1).replace(/'/g, "\\'")})'>收藏</button>
+            </div>
+        </div>
+        <div class="card sachet-card">
+            <div class="sachet-img">替换内芯</div>
+            <h3 class="sachet-name">${sachet2.name}</h3>
+            <p class="sachet-formula">配方：${sachet2.herb}（高浓缩）</p>
+            <p class="sachet-effect">功效：${sachet2.effect}</p>
+            <p class="sachet-scene">场景：${sachet2.scene}</p>
+            <div class="card-btn-group">
+                <button class="btn btn-sm" onclick='showHerbDetails("${sachet2.name}", "${sachet2.herb}")'>查看详情</button>
+                <button class="btn btn-sm btn-gray" onclick='addToFavorites(${JSON.stringify(sachet2).replace(/'/g, "\\'")})'>收藏</button>
+            </div>
+        </div>`;
+    }
+</script>
+</body>
+</html>
